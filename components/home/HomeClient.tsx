@@ -20,15 +20,15 @@ export default function HomeClient() {
           <img src="/assets/wordmark.svg" alt="" />
         </div>
         <div className="hero-eyebrow">
-          <span className="live-dot" /> ROOTED IN PODCASTING. OPEN TO POSSIBILITY.
+          <span className="live-dot" /> PODCAST GROWTH COMPANY
         </div>
         <h1 id="hero-heading">
           <span className="line">
-            <span>A home for</span>
+            <span>Growing</span>
           </span>
           <span className="line">
             <span>
-              bold <em>stories.</em>
+              <em>podcasts.</em>
               <span className="title-spark" aria-hidden="true">✳</span>
             </span>
           </span>
@@ -38,7 +38,7 @@ export default function HomeClient() {
 
         <div className="hero-bottom">
           <p>
-            We help brands and creators find<br />their voice — and their people.
+            We help shows reach their audience and build the community the podcast industry needs to thrive.
           </p>
           <button
             className="button hero-booking"
@@ -48,10 +48,9 @@ export default function HomeClient() {
             <span>Book a Discovery Call</span>
             <span className="arrow">↗</span>
           </button>
-          <a href="#about" className="scroll-link">
-            <span>THERE’S MORE TO THE STORY</span>
-            <span className="scroll-arrow">↓</span>
-          </a>
+          <Link href="/services-work#selected-work" className="text-link work-link">
+            View Work
+          </Link>
         </div>
       </section>
 
@@ -61,7 +60,7 @@ export default function HomeClient() {
       {/* About Section */}
       <section className="about section-shell section-space" id="about" aria-labelledby="about-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> THIS IS OIKIA <span className="section-number">01</span>
+          <span className="label-mark">↳</span> THIS IS OIKIA
         </div>
         <div className="about-content">
           <ReadingHeadline id="about-heading" />
@@ -72,9 +71,9 @@ export default function HomeClient() {
               <span>A DIFFERENT<br />WAY OF SEEING.</span>
             </div>
             <div>
-              <p>We’re OIKIA. A home for storytelling, creativity and new possibilities in media.</p>
+              <p>OIKIA is a hub for podcasting knowledge and community. We help brands and independent creators worldwide find the right listeners.</p>
               <p>
-                Podcasting is where our story begins. We work with brands and creators across Africa, bringing together podcast marketing, management and consultation — while looking ahead to a wider world of media.
+                We plan and run podcast campaigns, manage distribution and social media, and help professionals find guest spots on relevant shows.
               </p>
             </div>
           </div>
@@ -84,7 +83,7 @@ export default function HomeClient() {
       {/* Services Section */}
       <section className="services section-shell section-space" id="services" aria-labelledby="services-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> WHAT WE DO <span className="section-number">02</span>
+          <span className="label-mark">↳</span> WHAT WE DO
         </div>
         <div className="services-heading reveal in-view">
           <h2 id="services-heading">
@@ -101,7 +100,7 @@ export default function HomeClient() {
       <section className="community" id="community" aria-labelledby="community-heading">
         <div className="community-inner section-shell">
           <div className="section-label reveal in-view">
-            <span className="label-mark">↳</span> PODCREATORS AFRICA <span className="section-number">03</span>
+            <span className="label-mark">↳</span> PODCREATORS AFRICA
           </div>
           <div className="community-layout">
             <div className="community-copy reveal in-view">
@@ -112,10 +111,10 @@ export default function HomeClient() {
                 A bigger<br />picture.<br /><em>With you in it.</em>
               </h2>
               <p>
-                For Africa’s independent creators and brands. A place to connect, exchange knowledge and explore what podcasting can become, together.
+                Podcasting is better together. PodCreators Africa connects creators across the continent and diaspora through community, events, learning and a directory that helps your show get found.
               </p>
               <Link className="button button-lime" href="/pod-creators-africa">
-                <span>Meet POD Creators Africa</span>
+                <span>Meet PodCreators Africa</span>
                 <span className="arrow">↗</span>
               </Link>
             </div>
@@ -156,7 +155,7 @@ export default function HomeClient() {
       {/* Perspectives Section */}
       <section className="perspectives section-shell section-space" aria-labelledby="perspectives-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> INSIDE OUR WORLD <span className="section-number">04</span>
+          <span className="label-mark">↳</span> INSIDE OUR WORLD
         </div>
         <div className="perspectives-heading reveal in-view">
           <h2 id="perspectives-heading">

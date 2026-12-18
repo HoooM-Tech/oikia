@@ -11,8 +11,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'OIKIA — A home for bold stories.',
-  description: 'A home for storytelling, creativity and new possibilities in media.',
+  title: 'OIKIA — Growing podcasts, and the industry behind them.',
+  description: 'OIKIA helps brands and creators market and manage podcasts and connects podcasters across Africa and the diaspora.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },

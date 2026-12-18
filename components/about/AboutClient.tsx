@@ -3,7 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import ReadingHeadline from '../ui/ReadingHeadline';
-import { ABOUT_VALUES } from '../../lib/constants';
 import { useModal } from '../providers/ModalProvider';
 
 export default function AboutClient() {
@@ -17,10 +16,10 @@ export default function AboutClient() {
           <span className="live-dot" /> ABOUT OIKIA
         </div>
         <h1>
-          A home for ideas.<br /><em>And what comes next.</em>
+          Built in Africa.<br /><em>For podcasters.</em>
         </h1>
         <div className="page-hero-bottom">
-          <p>Podcasting is our foundation. A wider world of media is our horizon.</p>
+          <p>Our mission is to build a thriving and sustainable podcast ecosystem.</p>
         </div>
       </section>
 
@@ -66,46 +65,34 @@ export default function AboutClient() {
               <span>A DIFFERENT<br />WAY OF SEEING.</span>
             </div>
             <div>
-              <p>We’re OIKIA. A home for storytelling, creativity and new possibilities in media.</p>
+              <p>OIKIA was born from the gaps we saw in Africa’s podcasting ecosystem. Too many great shows go unheard, and too many creators learn the craft alone.</p>
               <p>
-                Podcasting is where our story begins. We work with brands and creators across Africa, bringing together podcast marketing, management and consultation — while looking ahead to a wider world of media.
+                We help creators market their shows, teach the craft and business of podcasting, and bring people together so no one has to build alone.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values Grid */}
-      <section className="values-section section-shell section-space">
-        <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> THE THINGS WE COME BACK TO
+      {/* Meet Our Founder */}
+      <section className="section-shell section-space founder">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/damilola.jpg" alt="Damilola Oyeleke, founder of OIKIA" loading="lazy" />
+        <div>
+          <span className="section-label">MEET OUR FOUNDER</span>
+          <h2>
+            Damilola <em>Oyeleke</em>
+          </h2>
+          <p>
+            Damilola founded OIKIA and is Head Curator of <Link href="/blog">Podcasts Curated with Taste</Link>, a podcast recommendation newsletter.
+          </p>
+          <p>
+            She has hosted the Spotify for Creators Masterclass and led podcast production training for organisations including Noisy Streetss. She also works as a Podcast Marketing Strategist at Tink Media, helping shows reach and grow their audiences.
+          </p>
+          <Link href="/services-work" className="text-link">
+            Explore our services
+          </Link>
         </div>
-        <div className="values-grid">
-          {ABOUT_VALUES.map(val => (
-            <article key={val.number} className="reveal in-view">
-              <span>{val.number} / {val.category}</span>
-              <h2>
-                {val.titleFirst}<br /><em>{val.titleEm}</em>
-              </h2>
-              <p>{val.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Our Next Chapter (Blue Box) */}
-      <section className="next-chapter section-shell">
-        <span className="section-label">↳ OUR NEXT CHAPTER</span>
-        <h2>
-          Podcasting first.<br /><em>Possibility, always.</em>
-        </h2>
-        <p>
-          As OIKIA grows, our ambition is to explore broader media strategy, consultation and other forms of storytelling. Our roots remain in the podcasting ecosystem and the people shaping it.
-        </p>
-        <Link className="text-link" href="/services-work" style={{ color: 'var(--paper)', marginTop: '25px' }}>
-          <span>Explore our services</span>
-          <span>↗</span>
-        </Link>
       </section>
 
       {/* Contact Trigger */}

@@ -7,14 +7,14 @@ import { useModal } from '../providers/ModalProvider';
 
 export default function Footer() {
   const pathname = usePathname();
-  const { openInfo } = useModal();
+  const { openInfo, openContact } = useModal();
 
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
-    { label: 'Services & Work', href: '/services-work' },
-    { label: 'POD Creators Africa', href: '/pod-creators-africa' },
-    { label: 'Blog', href: '/blog' }
+    { label: 'Services', href: '/services-work' },
+    { label: 'PodCreators Africa', href: '/pod-creators-africa' },
+    { label: 'Newsletters', href: '/blog' }
   ];
 
   const isActive = (href: string) => {
@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="footer section-shell">
       <div className="footer-top">
         <p>
-          A home for ideas, creativity<br />and new possibilities.
+          Growing podcasts,<br />and the industry behind them.
         </p>
 
         <nav className="footer-pages" aria-label="Footer pages">
@@ -44,19 +44,11 @@ export default function Footer() {
 
         <nav className="footer-contact" aria-label="Contact and social channels">
           <span className="footer-label">STAY IN THE LOOP</span>
-          <button type="button" onClick={() => openInfo('email', false)}>
-            hello@oikia.example ↗
+          <button type="button" onClick={() => openContact()}>
+            Send an Enquiry
           </button>
-          <button type="button" onClick={() => openInfo('instagram', false)}>
-            Instagram · @oikia.sample ↗
-          </button>
-          <button type="button" onClick={() => openInfo('linkedin', false)}>
-            LinkedIn · OIKIA ↗
-          </button>
-          <button type="button" onClick={() => openInfo('substack', false)}>
-            Substack · The OIKIA Letter ↗
-          </button>
-          <span className="footer-sample-note">Sample details · final links to follow</span>
+          <a href="https://www.instagram.com/oikiaproduction/">Instagram</a>
+          <a href="https://podcastscwt.substack.com/">Substack</a>
         </nav>
 
         <nav className="footer-legal" aria-label="Legal">
@@ -90,8 +82,8 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <span>© 2026 OIKIA</span>
-        <span>AFRICAN PERSPECTIVES. OPEN POSSIBILITIES.</span>
-        <span>Design concept · Illustrative media</span>
+        <span>PODCASTS. PEOPLE. COMMUNITY.</span>
+        <span>Website by HoooM</span>
       </div>
     </footer>
   );

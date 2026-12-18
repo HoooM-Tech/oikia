@@ -13,22 +13,10 @@ export default function ReadingHeadline({ id = 'about-heading' }: ReadingHeadlin
   const { motionPaused } = useModal();
   const [readProgress, setReadProgress] = useState(0);
 
-  // The text: "Great stories deserve more than a moment. They deserve a place to grow."
-  const words = [
-    { text: 'Great', em: false },
-    { text: 'stories', em: false },
-    { text: 'deserve', em: false },
-    { text: 'more', em: false },
-    { text: 'than', em: false },
-    { text: 'a', em: false },
-    { text: 'moment.', em: false },
-    { text: 'They', em: false },
-    { text: 'deserve', em: false },
-    { text: 'a', em: false },
-    { text: 'place', em: false },
-    { text: 'to', em: false },
-    { text: 'grow.', em: true }
-  ];
+  // The text: "Growing podcasts, and the industry behind them."
+  const words = 'Growing podcasts, and the industry behind them.'
+    .split(' ')
+    .map((text, i) => ({ text, em: i >= 4 }));
 
   useEffect(() => {
     let frameId: number | null = null;

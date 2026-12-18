@@ -1,4 +1,38 @@
-import { Story, ServiceItem, Article, ValueItem } from './types';
+import { Story, ServiceItem, Article, ValueItem, SubstackIssue } from './types';
+
+export const SUBSTACK_SITE = 'https://podcastscwt.substack.com';
+
+export const SUBSTACK_ISSUES: SubstackIssue[] = [
+  [
+    'Top 5 Most Recommended Podcasts',
+    'Which shows keep coming up when audio professionals share their favourites? A look back at 21 interviews.',
+    'top-5-most-recommended-podcasts'
+  ],
+  [
+    'More Structure, Less Vibes in Your Podcasts',
+    'An interview about podcast structure, followed by a listening list from the guest.',
+    'you-need-more-structure-and-less'
+  ],
+  [
+    'Lauren Passell’s Podcast Roundup',
+    'Podcast picks with a suggested first episode for each show.',
+    'lauren-passells-podcast-roundup'
+  ],
+  [
+    'Celebrities Are Cool, but Document Regular People Too',
+    'Producer Jill Achineku shares how curiosity shapes her listening habits.',
+    '8-celebrities-are-cool-but-document'
+  ],
+  [
+    'Take Me As I Am, Whoever I Am',
+    'A closer look at an episode from the Curated for Love selection.',
+    'take-me-as-i-am-whoever-i-am-curated'
+  ]
+].map(([title, summary, slug]) => ({
+  title,
+  summary,
+  url: `${SUBSTACK_SITE}/p/${slug}`
+}));
 
 export const STORIES: Story[] = [
   {
@@ -22,7 +56,7 @@ export const STORIES: Story[] = [
     id: 2,
     category: '03 / POSSIBILITY',
     title: 'Beyond<br><em>the frame.</em>',
-    text: 'Our roots are in podcasting. Our ambition reaches into a wider world of media, where ideas have room to develop, take new forms and find different ways to connect.',
+    text: 'An episode can start a conversation that carries into a newsletter, a social post or a collaboration with another show. Each format gives listeners a different way in.',
     image: '/assets/filmmaker.webp',
     alt: 'A filmmaker working with a cinema camera'
   },
@@ -40,10 +74,17 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'podcast-marketing',
     number: '01',
-    title: 'Podcast marketing',
-    description: 'Your podcast has something to say. We focus on the marketing, social media and audience-growth questions that help you connect with the people it’s for.',
-    ctaText: 'Let’s find your audience',
-    interest: 'Podcast marketing',
+    title: 'Podcast Marketing & Growth',
+    description: 'Reach listeners who already enjoy shows like yours with a marketing plan built around your podcast.',
+    items: [
+      'Pitch your show to listening platforms for potential features.',
+      'Find partners for cross-promotion through promo swaps.',
+      'Arrange feed swaps so new listeners can hear a full episode.',
+      'Pitch you as a guest on relevant podcasts.',
+      'Plan and manage the campaign from start to finish.'
+    ],
+    ctaText: 'Book a Discovery Call',
+    interest: 'Podcast Marketing & Growth',
     art: 'portrait.jpg',
     wordFirst: 'Find your',
     wordSecond: 'people.',
@@ -53,10 +94,16 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'podcast-management',
     number: '02',
-    title: 'Podcast management',
-    description: 'There’s a whole world behind every podcast. Let’s explore the support your show needs, where you’re feeling stretched, and how OIKIA can fit into the picture.',
-    ctaText: 'Tell us about your podcast',
-    interest: 'Podcast management',
+    title: 'Podcast Management',
+    description: 'For busy creators, founders and brands, we handle distribution and social media so you can spend more time making your show.',
+    items: [
+      'Distribute episodes to the platforms your listeners use.',
+      'Design social assets for each episode.',
+      'Write copy and manage your posting schedule.',
+      'Track audience growth and review your analytics.'
+    ],
+    ctaText: 'Book a Discovery Call',
+    interest: 'Podcast Management',
     art: 'behind-the-scenes.webp',
     wordFirst: 'Behind every',
     wordSecond: 'good story.',
@@ -67,8 +114,13 @@ export const SERVICES: ServiceItem[] = [
     id: 'consultation',
     number: '03',
     title: 'Consultation',
-    description: 'A sounding board for your next move. Bring your podcast questions, ideas and challenges. We’ll explore them together, with knowledge of the African podcasting landscape.',
-    ctaText: 'Start a conversation',
+    description: 'Launching, growing or changing direction? Bring your questions to a dedicated one-hour consultation.',
+    items: [
+      'Review your show or idea and define your goals.',
+      'Shape a strategy around your audience and resources.',
+      'Decide what to prioritise next.'
+    ],
+    ctaText: 'Request a consultation',
     interest: 'Consultation',
     art: 'culture.webp',
     wordFirst: 'A fresh',
@@ -79,16 +131,17 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'media-strategy',
     number: '04',
-    title: 'Media strategy',
-    description: 'Our ambition goes beyond podcasting. We’re developing a broader approach to media strategy and consultation — a new chapter in how OIKIA helps ideas take shape.',
-    ctaText: 'Talk about what’s next',
-    interest: 'Media strategy',
+    title: 'Media Strategy',
+    description: 'We’re developing a service to help podcasts become media brands, with one content plan across audio, newsletters and social media.',
+    items: [],
+    ctaText: '',
+    interest: 'Media Strategy',
     art: 'filmmaker.webp',
     wordFirst: 'Room for',
     wordSecond: 'what’s next.',
     color: '#345bff',
     tone: 'light',
-    tag: 'OUR NEXT CHAPTER'
+    tag: 'PLANNED SERVICE'
   }
 ];
 
@@ -213,8 +266,7 @@ export const LEGAL_COPY = {
       <h3>Your choices</h3>
       <p>Enquiring about a project does not automatically subscribe you to a newsletter. Any newsletter subscription would be handled separately through Substack.</p>
       <h3>Tools and providers</h3>
-      <p>Final booking, enquiry and newsletter providers, retention periods and privacy contact details will be described in the approved policy. This design preview does not send enquiry form information.</p>
-      <p>Sample privacy contact: hello@oikia.example.</p>
+      <p>Enquiries and booking requests are sent through your email app. OIKIA receives your details only when you send the email. Substack handles newsletter subscriptions.</p>
     `
   },
   terms: {
@@ -239,8 +291,8 @@ export const LEGAL_COPY = {
       <p>The hosting service may use cookies to provide access to this private preview. The OIKIA page itself does not add analytics or marketing cookies.</p>
       <h3>Future integrations</h3>
       <p>If analytics, an embedded scheduling tool or newsletter features are added, their cookies and controls will be described here. Optional cookies should follow the choices set out in OIKIA’s approved notice.</p>
-      <h3>Enquiry previews</h3>
-      <p>Form information in this design preview is displayed only in the current page. It is not sent to OIKIA or saved by the page.</p>
+      <h3>Email requests</h3>
+      <p>Forms prepare a message in your email app. The site does not save your message.</p>
     `
   }
 };

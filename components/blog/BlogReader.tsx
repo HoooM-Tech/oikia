@@ -1,208 +1,109 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ARTICLES } from '../../lib/constants';
-import { Article } from '../../lib/types';
-import { useModal } from '../providers/ModalProvider';
+import { SUBSTACK_SITE, SUBSTACK_ISSUES } from '../../lib/constants';
+import { SubstackIssue } from '../../lib/types';
+import { Notices } from '../forms/RequestForm';
 
 export default function BlogReader() {
-  const [filter, setFilter] = useState<'all' | 'podcasting' | 'media' | 'community'>('all');
-  const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
-  const [previousScroll, setPreviousScroll] = useState<number>(0);
-  const { openInfo } = useModal();
+  const [latest, setLatest] = useState<SubstackIssue | null>(null);
 
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.slice(1);
-      if (hash && ARTICLES.some(a => a.id === hash)) {
-        setActiveArticleId(hash);
-      } else {
-        setActiveArticleId(null);
-      }
-    };
+    const controller = new AbortController();
+    fetch(`${SUBSTACK_SITE}/feed`, {
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    })
+      .then(r => r.text())
+      .then(xml => {
+        const items = Array.from(
+          new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('item')
+        )
+          .map(i => {
+            const read = (k: string) => i.querySelector(k)?.textContent?.trim() || '';
+            return {
+              title: read('title'),
+              url: read('link'),
+              summary: read('description').replace(/<[^>]+>/g, '').slice(0, 220),
+              date: Date.parse(read('pubDate'))
+            };
+          })
+          .filter(i => i.title && i.url.startsWith(`${SUBSTACK_SITE}/p/`) && i.date)
+          .sort((a, b) => b.date - a.date);
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+        if (items.length) {
+          setLatest({
+            title: items[0].title,
+            summary: items[0].summary,
+            url: items[0].url
+          });
+        }
+      })
+      .catch(() => {
+        /* Keep the chronological Substack archive accessible. */
+      });
+
+    return () => controller.abort();
   }, []);
 
-  const openArticle = (id: string) => {
-    setPreviousScroll(window.scrollY);
-    window.location.hash = id;
-    setActiveArticleId(id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+  const featured: SubstackIssue = latest || {
+    title: 'The latest issue',
+    summary: 'Explore the newest interviews and recommendations in the newsletter archive.',
+    url: `${SUBSTACK_SITE}/archive?sort=new`
   };
-
-  const closeArticle = () => {
-    window.history.pushState(null, '', window.location.pathname);
-    setActiveArticleId(null);
-    window.scrollTo({ top: previousScroll, behavior: 'instant' });
-  };
-
-  const filteredArticles = filter === 'all'
-    ? ARTICLES
-    : ARTICLES.filter(a => a.category === filter);
-
-  const activeArticle: Article | undefined = ARTICLES.find(a => a.id === activeArticleId);
 
   return (
     <>
-      {/* Blog Overview */}
-      <div id="blog-overview" hidden={Boolean(activeArticle)}>
-        <section className="page-hero section-shell">
-          <div className="page-eyebrow">
-            <span className="live-dot" /> THE OIKIA BLOG
+      <section className="page-hero section-shell">
+        <div className="page-eyebrow">
+          <span className="live-dot" /> NEWSLETTERS
+        </div>
+        <h1>
+          Podcasts Curated<br /><em>with Taste.</em>
+        </h1>
+        <div className="page-hero-bottom">
+          <p>
+            What do the people who make podcasts listen to? Damilola Oyeleke shares interviews, recommendations and episodes to start with.
+          </p>
+          <div>
+            <a className="button text-only-button" href={`${SUBSTACK_SITE}/subscribe`}>
+              Subscribe on Substack
+            </a>
+            <Notices />
           </div>
-          <h1>
-            Ideas worth<br /><em>spending time with.</em>
-          </h1>
-          <div className="page-hero-bottom">
-            <p>Perspectives on podcasting, media and the creative ecosystem.</p>
-            <button
-              className="text-link"
-              type="button"
-              onClick={() => openInfo('substack', false)}
+        </div>
+      </section>
+
+      <section className="journal section-shell">
+        <div className="journal-grid">
+          {[featured, ...SUBSTACK_ISSUES.filter(i => i.url !== featured.url)].map((post, i) => (
+            <a
+              className={`journal-card${i === 0 ? ' journal-feature' : ''}`}
+              href={post.url}
+              key={post.url}
             >
-              <span>Meet The OIKIA Letter</span>
-              <span>↗</span>
-            </button>
-          </div>
-        </section>
-
-        <section className="journal section-shell">
-          <div className="journal-toolbar">
-            <div className="journal-filters" role="group" aria-label="Filter articles">
-              <button
-                type="button"
-                data-filter="all"
-                aria-pressed={filter === 'all'}
-                onClick={() => setFilter('all')}
-              >
-                All perspectives
-              </button>
-              <button
-                type="button"
-                data-filter="podcasting"
-                aria-pressed={filter === 'podcasting'}
-                onClick={() => setFilter('podcasting')}
-              >
-                Podcasting
-              </button>
-              <button
-                type="button"
-                data-filter="media"
-                aria-pressed={filter === 'media'}
-                onClick={() => setFilter('media')}
-              >
-                Media
-              </button>
-              <button
-                type="button"
-                data-filter="community"
-                aria-pressed={filter === 'community'}
-                onClick={() => setFilter('community')}
-              >
-                Community
-              </button>
-            </div>
-            <span>EDITORIAL PREVIEWS / SAMPLE COPY</span>
-          </div>
-
-          <div className="journal-grid">
-            {filteredArticles.map(article => {
-              const isFeature = article.featured && filter === 'all';
-              return (
-                <button
-                  key={article.id}
-                  className={`journal-card ${isFeature ? 'journal-feature' : ''} reveal in-view`}
-                  onClick={() => openArticle(article.id)}
-                  type="button"
-                >
-                  <div className="journal-image">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={article.image}
-                      alt={article.alt}
-                      width={1200}
-                      height={1600}
-                    />
-                    <span className="round-arrow">↗</span>
-                  </div>
-                  <span className="journal-category">{article.categoryLabel}</span>
-                  <h2>{article.title}</h2>
-                  <p>{article.summary}</p>
-                  <span className="text-link">
-                    <span>Read the perspective</span>
-                    <span>↗</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="journal-note">
-            <p>
-              These draft articles demonstrate the reading experience. Published Substack articles will replace them when client links are supplied.
-            </p>
-            <button
-              className="text-link"
-              type="button"
-              onClick={() => openInfo('substack', false)}
-            >
-              <span>Follow the next chapter</span>
-              <span>↗</span>
-            </button>
-          </div>
-        </section>
-      </div>
-
-      {/* Blog In-Page Reader */}
-      {activeArticle && (
-        <section className="blog-reader section-shell" id="blog-reader">
-          <button
-            className="article-back text-link"
-            onClick={closeArticle}
-            type="button"
-          >
-            <span>← All perspectives</span>
-          </button>
-
-          <article>
-            <span className="journal-category">{activeArticle.categoryLabel}</span>
-            <h1 dangerouslySetInnerHTML={{ __html: activeArticle.titleHtml }} />
-            <p className="article-standfirst">{activeArticle.standfirst}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="article-image"
-              src={activeArticle.image}
-              alt={activeArticle.alt}
-              width={1200}
-              height={1600}
-            />
-
-            <div className="article-prose">
-              {activeArticle.paragraphs.map((p, idx) => {
-                if (p.type === 'h2') {
-                  return <h2 key={idx}>{p.text}</h2>;
-                }
-                return <p key={idx}>{p.text}</p>;
-              })}
-            </div>
-          </article>
-
-          <div className="article-end">
-            <span>DRAFT EDITORIAL COPY / FOR DESIGN REVIEW</span>
-            <button
-              className="text-link"
-              onClick={closeArticle}
-              type="button"
-            >
-              <span>Back to all perspectives</span>
-              <span>↗</span>
-            </button>
-          </div>
-        </section>
-      )}
+              {i === 0 && (
+                <div className="journal-image">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/conversation.jpg" alt="" />
+                </div>
+              )}
+              <span className="journal-category">
+                {i ? 'FROM THE ARCHIVE' : 'LATEST ON SUBSTACK'}
+              </span>
+              <h2>{post.title}</h2>
+              <p>{post.summary}</p>
+              <span className="text-link">Read on Substack</span>
+            </a>
+          ))}
+        </div>
+        <div className="journal-note">
+          <a href={`${SUBSTACK_SITE}/archive`} className="text-link">
+            Browse all issues
+          </a>
+        </div>
+      </section>
     </>
   );
 }

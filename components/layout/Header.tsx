@@ -22,9 +22,9 @@ export default function Header() {
   const navLinks = [
     { label: 'Home', href: '/', id: 'home' },
     { label: 'About', href: '/about', id: 'about' },
-    { label: 'Services & Work', href: '/services-work', id: 'services-work' },
-    { label: 'POD Creators Africa', href: '/pod-creators-africa', id: 'pod-creators-africa' },
-    { label: 'Blog', href: '/blog', id: 'blog' }
+    { label: 'Services', href: '/services-work', id: 'services-work' },
+    { label: 'PodCreators Africa', href: '/pod-creators-africa', id: 'pod-creators-africa' },
+    { label: 'Newsletters', href: '/blog', id: 'blog' }
   ];
 
   const isActive = (href: string) => {

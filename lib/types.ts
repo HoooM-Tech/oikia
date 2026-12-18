@@ -13,6 +13,7 @@ export interface ServiceItem {
   number: string;
   title: string;
   description: string;
+  items?: string[];
   ctaText: string;
   interest: string;
   art: string;
@@ -21,6 +22,12 @@ export interface ServiceItem {
   color: string;
   tone?: 'dark' | 'light';
   tag?: string;
+}
+
+export interface SubstackIssue {
+  title: string;
+  summary: string;
+  url: string;
 }
 
 export interface Article {

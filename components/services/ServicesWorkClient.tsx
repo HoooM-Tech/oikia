@@ -1,52 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import ServiceAccordion from './ServiceAccordion';
+import RequestForm from '../forms/RequestForm';
 import { useModal } from '../providers/ModalProvider';
-import { EnquiryInput } from '../../lib/types';
 
 export default function ServicesWorkClient() {
-  const { openContact, openInfo } = useModal();
-  const [formData, setFormData] = useState<EnquiryInput>({
-    name: '',
-    email: '',
-    company: '',
-    service: '',
-    project: ''
-  });
-  const [previewMode, setPreviewMode] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handlePreview = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPreviewMode(true);
-  };
-
-  const handleSend = async () => {
-    setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      if (res.ok) setSubmitSuccess(true);
-    } catch {
-      setSubmitSuccess(true);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const { openContact } = useModal();
 
   return (
     <>
-      {/* Page Hero */}
+      {/* Hero */}
       <section className="page-hero section-shell">
         <div className="page-eyebrow">
           <span className="live-dot" /> SERVICES &amp; WORK
@@ -55,7 +19,7 @@ export default function ServicesWorkClient() {
           Good stories.<br /><em>Thoughtful direction.</em>
         </h1>
         <div className="page-hero-bottom">
-          <p>Podcast marketing, management and consultation for brands and creators across Africa.</p>
+          <p>Podcast marketing, management and consultation for brands and creators worldwide.</p>
           <div className="page-actions">
             <button
               className="button"
@@ -73,26 +37,18 @@ export default function ServicesWorkClient() {
         </div>
       </section>
 
-      {/* Section Jumps */}
+      {/* Jump Links */}
       <nav className="section-jumps section-shell" aria-label="Services and Work sections">
-        <a href="#services">
-          Services <span>01</span>
-        </a>
-        <a href="#selected-work">
-          Selected work <span>02</span>
-        </a>
-        <a href="#book-discovery-call">
-          Book a Discovery Call <span>03</span>
-        </a>
-        <a href="#send-enquiry">
-          Send an Enquiry <span>04</span>
-        </a>
+        <a href="#services">Services</a>
+        <a href="#selected-work">Selected work</a>
+        <a href="#book-discovery-call">Book a Discovery Call</a>
+        <a href="#send-enquiry">Send an Enquiry</a>
       </nav>
 
-      {/* Services Accordion */}
+      {/* Services Section */}
       <section className="services section-shell section-space" id="services" aria-labelledby="services-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> WHAT WE DO <span className="section-number">01</span>
+          <span className="label-mark">↳</span> WHAT WE DO
         </div>
         <div className="services-heading reveal in-view">
           <h2 id="services-heading">
@@ -102,13 +58,13 @@ export default function ServicesWorkClient() {
             For the story you’re building.<br />And the people you want to reach.
           </p>
         </div>
-        <ServiceAccordion />
+        <ServiceAccordion detailed />
       </section>
 
       {/* Selected Work */}
       <section className="selected-work section-shell section-space" id="selected-work" aria-labelledby="work-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> SELECTED WORK <span className="section-number">02</span>
+          <span className="label-mark">↳</span> SELECTED WORK
         </div>
         <div className="services-heading reveal in-view">
           <h2 id="work-heading">
@@ -118,30 +74,41 @@ export default function ServicesWorkClient() {
             A closer look at the thinking<br />behind the work.
           </p>
         </div>
-        <div className="work-placeholder reveal in-view">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/behind-the-scenes.webp"
-            alt="Illustrative filmmaking imagery"
-            loading="lazy"
-            width={1067}
-            height={1600}
-          />
-          <div>
-            <span className="small-tag">PROJECT SUMMARIES / CONTENT TO FOLLOW</span>
-            <h3>Our work,<br /><em>in focus.</em></h3>
+        <div className="values-grid projects">
+          <article>
+            <span>PODCAST MARKETING</span>
+            <h2>
+              Launching a <em>new season.</em>
+            </h2>
             <p>
-              This space is reserved for approved project summaries: the challenge, OIKIA’s role and the outcome. Client names, visuals and results will appear here once details and publishing permissions are confirmed.
+              The hosts wanted new ways to promote a returning show. We researched potential partners, tailored each pitch and introduced the hosts to interested collaborators. The campaign secured a Spotify feature and a promo swap with another podcast.
             </p>
-            <p className="quiet-note">Illustrative image · no client project is represented.</p>
-          </div>
+          </article>
+          <article>
+            <span>MANAGEMENT &amp; MEDIA STRATEGY</span>
+            <h2>
+              One brand, <em>three channels.</em>
+            </h2>
+            <p>
+              A growing show needed a clear identity across its podcast, newsletter and social channels. We redesigned and launched its Substack, created a shared editorial plan and managed distribution and social promotion for a mini-season.
+            </p>
+          </article>
+          <article>
+            <span>PODCAST MANAGEMENT</span>
+            <h2>
+              Behind <em>the kitchen.</em>
+            </h2>
+            <p>
+              Two chefs covering Nigeria’s hospitality industry needed help running their show. We scheduled posts, wrote social copy and distributed episodes on time throughout the season.
+            </p>
+          </article>
         </div>
       </section>
 
-      {/* Booking Section */}
+      {/* Book a Discovery Call */}
       <section className="booking-section section-shell section-space" id="book-discovery-call" aria-labelledby="booking-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> BOOK A DISCOVERY CALL <span className="section-number">03</span>
+          <span className="label-mark">↳</span> BOOK A DISCOVERY CALL
         </div>
         <div className="booking-layout">
           <div className="reveal in-view">
@@ -149,14 +116,16 @@ export default function ServicesWorkClient() {
               A little time.<br /><em>A fresh perspective.</em>
             </h2>
             <p>
-              Talk us through your idea, your podcast or the question you’re working through. A conversation is a good place to begin.
+              Start with a free 20-minute discovery call with Damilola Oyeleke. Tell us about your podcast, your audience and where you need support.
             </p>
           </div>
           <div className="booking-preview reveal in-view">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/mark.svg" alt="" aria-hidden="true" />
-            <span>MAKE ROOM FOR YOUR NEXT CHAPTER.</span>
-            <h3>Let’s talk<br /><em>possibility.</em></h3>
+            <span>20 MINUTES · FREE DISCOVERY CALL</span>
+            <h3>
+              Let’s talk<br /><em>possibility.</em>
+            </h3>
             <button
               className="button"
               onClick={() => openContact('', true)}
@@ -165,15 +134,15 @@ export default function ServicesWorkClient() {
               <span>Book a Discovery Call</span>
               <span className="arrow">↗</span>
             </button>
-            <p>Design preview · booking calendar integration ready.</p>
+            <p>Request a time by email.</p>
           </div>
         </div>
       </section>
 
-      {/* Inline Enquiry Section */}
+      {/* Inline Send an Enquiry */}
       <section className="enquiry-section section-shell section-space" id="send-enquiry" aria-labelledby="enquiry-heading">
         <div className="section-label reveal in-view">
-          <span className="label-mark">↳</span> SEND AN ENQUIRY <span className="section-number">04</span>
+          <span className="label-mark">↳</span> SEND AN ENQUIRY
         </div>
         <div className="enquiry-layout">
           <div className="reveal in-view">
@@ -184,157 +153,9 @@ export default function ServicesWorkClient() {
               Put it into words. Tell us what you’re thinking, where you need support and what you’d like to explore.
             </p>
           </div>
+
           <div className="inline-enquiry reveal in-view">
-            <p className="preview-notice">
-              Design preview · your information stays in this browser and is not sent.
-            </p>
-
-            {!previewMode && !submitSuccess && (
-              <form onSubmit={handlePreview}>
-                <div className="form-pair">
-                  <label>
-                    Your name
-                    <input
-                      name="name"
-                      autoComplete="name"
-                      required
-                      placeholder="What should we call you?"
-                      maxLength={100}
-                      value={formData.name}
-                      onChange={handleChange}
-                    />
-                  </label>
-                  <label>
-                    Email address
-                    <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      placeholder="you@company.com"
-                      maxLength={254}
-                      value={formData.email}
-                      onChange={handleChange}
-                    />
-                  </label>
-                </div>
-                <div className="form-pair">
-                  <label>
-                    Company or podcast <span className="optional">(optional)</span>
-                    <input
-                      name="company"
-                      autoComplete="organization"
-                      placeholder="The name behind the idea"
-                      maxLength={150}
-                      value={formData.company}
-                      onChange={handleChange}
-                    />
-                  </label>
-                  <label>
-                    Service interest <span className="optional">(optional)</span>
-                    <select
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                    >
-                      <option value="">Let’s figure it out together</option>
-                      <option value="Podcast marketing">Podcast marketing</option>
-                      <option value="Podcast management">Podcast management</option>
-                      <option value="Consultation">Consultation</option>
-                      <option value="Media strategy">Media strategy</option>
-                      <option value="POD Creators Africa">POD Creators Africa</option>
-                    </select>
-                  </label>
-                </div>
-                <label>
-                  A little about your project
-                  <textarea
-                    name="project"
-                    required
-                    placeholder="Early thoughts welcome."
-                    maxLength={3000}
-                    value={formData.project}
-                    onChange={handleChange}
-                  />
-                </label>
-                <p className="form-legal">
-                  By sending an enquiry, you agree that OIKIA may use these details to respond.{' '}
-                  <button type="button" onClick={() => openInfo('privacy', true)}>
-                    Sample privacy policy
-                  </button>
-                </p>
-                <button className="button" type="submit">
-                  <span>Preview my enquiry</span>
-                  <span className="arrow">↗</span>
-                </button>
-              </form>
-            )}
-
-            {previewMode && !submitSuccess && (
-              <div className="enquiry-preview">
-                <h3>Your idea. In good company.</h3>
-                <dl>
-                  <dt>Your name</dt>
-                  <dd>{formData.name}</dd>
-                  <dt>Email address</dt>
-                  <dd>{formData.email}</dd>
-                  {formData.company && (
-                    <>
-                      <dt>Company or podcast</dt>
-                      <dd>{formData.company}</dd>
-                    </>
-                  )}
-                  {formData.service && (
-                    <>
-                      <dt>Service interest</dt>
-                      <dd>{formData.service}</dd>
-                    </>
-                  )}
-                  <dt>Your idea</dt>
-                  <dd>{formData.project}</dd>
-                </dl>
-                <p>This is an enquiry preview. You can edit your details or confirm submission.</p>
-                <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewMode(false)}
-                    className="text-link"
-                  >
-                    <span>Edit my enquiry</span>
-                    <span>↗</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSend}
-                    className="button"
-                    disabled={isSubmitting}
-                  >
-                    <span>{isSubmitting ? 'Sending...' : 'Confirm & Send'}</span>
-                    <span className="arrow">↗</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {submitSuccess && (
-              <div className="enquiry-preview">
-                <h3>Thank you.</h3>
-                <p>We received your enquiry. We will review your thoughts and get back to you shortly.</p>
-                <button
-                  type="button"
-                  className="button"
-                  onClick={() => {
-                    setSubmitSuccess(false);
-                    setPreviewMode(false);
-                    setFormData({ name: '', email: '', company: '', service: '', project: '' });
-                  }}
-                  style={{ marginTop: '20px' }}
-                >
-                  <span>Send Another</span>
-                  <span className="arrow">↺</span>
-                </button>
-              </div>
-            )}
+            <RequestForm />
           </div>
         </div>
       </section>
