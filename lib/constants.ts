@@ -1,6 +1,7 @@
 import { Story, ServiceItem, Article, ValueItem, SubstackIssue } from './types';
 
 export const SUBSTACK_SITE = 'https://podcastscwt.substack.com';
+export const CALENDLY_URL = 'https://calendly.com/oikiaproduction/20-minute-discovery-call';
 
 export const SUBSTACK_ISSUES: SubstackIssue[] = [
   [

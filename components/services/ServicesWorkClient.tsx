@@ -134,7 +134,7 @@ export default function ServicesWorkClient() {
               <span>Book a Discovery Call</span>
               <span className="arrow">↗</span>
             </button>
-            <p>Request a time by email.</p>
+            <p>Schedule a 20-minute slot via Calendly.</p>
           </div>
         </div>
       </section>
