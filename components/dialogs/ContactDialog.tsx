@@ -80,7 +80,7 @@ export default function ContactDialog() {
 
       {activeTab === 'booking' && !join ? (
         <div id="booking-panel">
-          <p>Book a free 20-minute discovery call with Damilola Oyeleke.</p>
+          <p>Book a free 20-minute discovery call with OIKIA.</p>
           <div className="calendly-embed-wrap">
             <iframe
               src={calendlyEmbedUrl}
